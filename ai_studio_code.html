@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maooe | Gestão & Propostas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    // Cores ajustadas para a Maooe
+                    colors: { brand: { 50: '#eff6ff', 500: '#3b82f6', 600: '#2563eb', 900: '#1e3a8a' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos para Impressão da Proposta e Contrato */
+        @media print {
+            body { background-color: white; margin: 0; padding: 0; }
+            .no-print { display: none !important; }
+            .print-area { display: block !important; width: 100%; }
+            .page-break { page-break-before: always; }
+        }
+        .print-area { display: none; }
+        .active-nav { background-color: #f3f4f6; color: #111827; font-weight: 500; border-left: 4px solid #2563eb;}
+        
+        /* Estilos Extras do Calendário */
+        .calendar-day { transition: all 0.2s; }
+        .calendar-day:hover { transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans flex h-screen overflow-hidden">
+
+    <!-- Sidebar / Menu Lateral -->
+    <aside class="w-64 bg-white border-r border-gray-200 flex flex-col no-print h-full">
+        <div class="p-6 flex items-center gap-3">
+            <!-- Puxando a NOVA logo direto do link que você enviou -->
+            <img src="https://i.ibb.co/Tq2xmY3H/logo.png" alt="Maooe Comunicação e Marketing" class="max-h-12 object-contain" onerror="this.onerror=null; this.outerHTML='<h1 class=\\'text-xl font-bold tracking-tight text-brand-600\\'>Maooe<br><span class=\\'text-gray-500 text-xs font-normal\\'>Comunicação e Marketing</span></h1>'">
+        </div>
+        <nav class="flex-1 px-4 space-y-2 mt-4">
+            <button onclick="navigate('dashboard', this)" class="nav-btn active-nav w-full flex items-center gap-3 px-4 py-3 text-sm text-gray-500 rounded-r-lg hover:bg-gray-50 transition border-l-4 border-brand-600">
+                <i class="ph ph-squares-four text-lg"></i> Início
+            </button>
+            <button onclick="navigate('clientes', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-sm text-gray-500 rounded-r-lg hover:bg-gray-50 transition border-l-4 border-transparent">
+                <i class="ph ph-users text-lg"></i> Clientes Target
+            </button>
+            <button onclick="navigate('calendario', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-sm text-gray-500 rounded-r-lg hover:bg-gray-50 transition border-l-4 border-transparent">
+                <i class="ph ph-calendar-blank text-lg"></i> Calendário
+            </button>
+            <button onclick="navigate('propostas', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-sm text-gray-500 rounded-r-lg hover:bg-gray-50 transition border-l-4 border-transparent">
+                <i class="ph ph-file-text text-lg"></i> Gerar Proposta
+            </button>
+            <button onclick="navigate('financeiro', this)" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-sm text-gray-500 rounded-r-lg hover:bg-gray-50 transition border-l-4 border-transparent">
+                <i class="ph ph-wallet text-lg"></i> Financeiro / Contratos
+            </button>
+        </nav>
+        <div class="p-4 border-t border-gray-100 text-xs text-gray-400 text-center">
+            Maooe © 2026 - v1.1
+        </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 overflow-y-auto relative h-full">
+        
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="p-8 no-print block">
+            <header class="mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800">Painel Maooe</h2>
+                <p class="text-gray-500 text-sm mt-1">Bem-vindo(a) ao sistema de gestão e automação de negócios.</p>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-2">
+                    <i class="ph ph-trend-up text-2xl text-brand-600"></i>
+                    <h3 class="text-gray-400 text-xs uppercase font-semibold">Propostas Geradas</h3>
+                    <p class="text-3xl font-light text-gray-800">14</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-2">
+                    <i class="ph ph-users-three text-2xl text-purple-500"></i>
+                    <h3 class="text-gray-400 text-xs uppercase font-semibold">Clientes Ativos</h3>
+                    <p class="text-3xl font-light text-gray-800">8</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-2">
+                    <i class="ph ph-calendar-check text-2xl text-orange-500"></i>
+                    <h3 class="text-gray-400 text-xs uppercase font-semibold">Agendamentos Hoje</h3>
+                    <p class="text-3xl font-light text-gray-800">2</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENTES -->
+        <section id="clientes" class="p-8 no-print hidden">
+            <header class="mb-8 flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-semibold text-gray-800">Cadastro de Clientes Target</h2>
+                    <p class="text-gray-500 text-sm mt-1">Gerencie os dados das empresas e responsáveis.</p>
+                </div>
+                <button class="bg-brand-600 text-white px-4 py-2 rounded-lg text-sm flex items-center gap-2 hover:bg-brand-900 transition">
+                    <i class="ph ph-plus"></i> Novo Cliente
+                </button>
+            </header>
+            <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div><label class="block text-xs text-gray-500 mb-1">Nome da Empresa</label><input type="text" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-600 bg-transparent"></div>
+                    <div><label class="block text-xs text-gray-500 mb-1">CNPJ</label><input type="text" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-600 bg-transparent"></div>
+                    <div><label class="block text-xs text-gray-500 mb-1">Responsável (Contato)</label><input type="text" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-600 bg-transparent"></div>
+                    <div><label class="block text-xs text-gray-500 mb-1">E-mail</label><input type="email" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-600 bg-transparent"></div>
+                    <div><label class="block text-xs text-gray-500 mb-1">WhatsApp</label><input type="text" class="w-full border-b border-gray-300 py-2 focus:outline-none focus:border-brand-600 bg-transparent"></div>
+                    <div class="md:col-span-2 text-right mt-4"><button type="button" class="bg-gray-900 text-white px-6 py-2 rounded-lg text-sm hover:bg-gray-800 transition">Salvar Cadastro</button></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- CALENDÁRIO (NOVO ESTILO TRADICIONAL) -->
+        <section id="calendario" class="p-8 no-print hidden">
+            <header class="mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800">Calendário de Agendamentos</h2>
+                <p class="text-gray-500 text-sm mt-1">Visão mensal interativa para organizar compromissos, negociações e visitas.</p>
+            </header>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Coluna 1: Form Novo Agendamento -->
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 h-fit">
+                    <h3 class="font-medium text-gray-800 mb-4 border-b pb-2 flex items-center gap-2">
+                        <i class="ph ph-calendar-plus text-brand-600 text-lg"></i> Novo Agendamento
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-500 mb-1">Data</label>
+                            <input type="date" id="inputDataEvento" class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand-600 text-gray-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-500 mb-1">Hora</label>
+                            <input type="time" class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand-600 text-gray-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-500 mb-1">Cliente Target</label>
+                            <input type="text" placeholder="Nome do cliente..." class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-500 mb-1">Tipo de Agendamento</label>
+                            <select class="w-full border border-gray-200 rounded-lg p-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand-600 bg-white">
+                                <option>Consultoria inicial</option>
+                                <option>Negociação</option>
+                                <option>Fechar negócios</option>
+                                <option>Planejamento</option>
+                                <option>Visita técnica</option>
+                                <option>Reunião de pauta</option>
+                                <option>Assunto emergencial</option>
+                                <option>Outros assuntos</option>
+                            </select>
+                        </div>
+                        <button class="w-full bg-brand-600 text-white py-2.5 rounded-lg text-sm mt-4 hover:bg-brand-900 transition font-medium shadow-md shadow-brand-500/20">
+                            Salvar na Agenda
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Coluna 2 e 3: O Calendário Visual -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+                        
+                        <!-- Cabeçalho do Calendário (Mês e Botões) -->
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-gray-800 capitalize tracking-tight" id="monthYearDisplay">Mês Ano</h3>
+                            <div class="flex gap-2">
+                                <button onclick="prevMonth()" class="p-2 bg-gray-50 border border-gray-200 text-gray-600 rounded-lg hover:bg-brand-50 hover:text-brand-600 hover:border-brand-200 transition">
+                                    <i class="ph ph-caret-left text-lg"></i>
+                                </button>
+                                <button onclick="nextMonth()" class="p-2 bg-gray-50 border border-gray-200 text-gray-600 rounded-lg hover:bg-brand-50 hover:text-brand-600 hover:border-brand-200 transition">
+                                    <i class="ph ph-caret-right text-lg"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Dias da Semana -->
+                        <div class="grid grid-cols-7 gap-2 text-center text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-2">
+                            <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+                        </div>
+                        
+                        <!-- Grade de Dias do Mês (Preenchida via JS) -->
+                        <div id="calendarGrid" class="grid grid-cols-7 gap-2 text-sm mb-6">
+                            <!-- JS insere os dias aqui -->
+                        </div>
+
+                        <!-- Próximos Eventos de Exemplo -->
+                        <div class="pt-6 border-t border-gray-100">
+                            <h4 class="text-xs font-bold uppercase text-gray-400 mb-4 tracking-wider">Próximos Compromissos</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="flex items-center gap-3 p-3 bg-brand-50 rounded-xl border border-brand-100">
+                                    <div class="bg-white p-2 rounded shadow-sm text-brand-600 font-bold text-center leading-none min-w-[50px]">
+                                        <span class="text-[10px] block font-normal uppercase text-gray-500">Hoje</span>21
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-gray-800">Reunião de Pauta</p>
+                                        <p class="text-xs text-gray-500">Maooe Equipe • 16:00h</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 p-3 bg-orange-50 rounded-xl border border-orange-100">
+                                    <div class="bg-white p-2 rounded shadow-sm text-orange-500 font-bold text-center leading-none min-w-[50px]">
+                                        <span class="text-[10px] block font-normal uppercase text-gray-500">Fev</span>24
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-bold text-gray-800">Fechar Negócios</p>
+                                        <p class="text-xs text-gray-500">Tech Store Varejo • 10:00h</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GERADOR DE PROPOSTAS -->
+        <section id="propostas" class="p-8 no-print hidden">
+            <header class="mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800">Comanda: Gerador de Propostas Maooe</h2>
+                <p class="text-gray-500 text-sm mt-1">Configure o plano e os serviços para gerar o PDF da proposta comercial.</p>
+            </header>
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm mb-6">
+                <!-- Controles Principais -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 border-b pb-6">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-2">Cliente</label>
+                        <input type="text" id="propCliente" placeholder="Nome do Cliente" class="w-full border-b border-gray-300 py-1 focus:outline-none focus:border-brand-600 text-lg">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-2">Plano Estratégico</label>
+                        <select id="propPlano" onchange="updatePlanLogic()" class="w-full border-b border-gray-300 py-1 focus:outline-none focus:border-brand-600 text-lg bg-transparent">
+                            <option value="starter">1 - Plano Starter (R$ 599,99)</option>
+                            <option value="pro">2 - Plano Pro (R$ 999,99)</option>
+                            <option value="premium">3 - Plano Premium (R$ 1.499,99)</option>
+                            <option value="empresarial">4 - Plano Empresarial (R$ 2.499,99)</option>
+                            <option value="gratuito" class="hidden" id="optGratuito">5 - Plano Gratuito (Amostra)</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-col justify-end">
+                        <label class="flex items-center gap-2 text-sm text-gray-500 cursor-pointer">
+                            <input type="checkbox" id="toggleGratuito" onchange="toggleFreePlan()" class="rounded text-brand-600">
+                            Habilitar Plano Gratuito (Oculto)
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Categorias de Serviços (Comanda) -->
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6" id="servicesGrid">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-100 flex justify-end">
+                    <button onclick="gerarProposta()" class="bg-brand-600 text-white px-8 py-3 rounded-xl shadow-lg shadow-brand-600/30 hover:bg-brand-900 transition flex items-center gap-2 font-medium">
+                        <i class="ph ph-magic-wand text-xl"></i> Gerar Proposta Automática
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINANCEIRO / CONTRATOS -->
+        <section id="financeiro" class="p-8 no-print hidden">
+            <header class="mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800">Financeiro & Contratos Inteligentes</h2>
+                <p class="text-gray-500 text-sm mt-1">Geração de minutas contratuais e dados de pagamento da Maooe.</p>
+            </header>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <h3 class="font-medium text-gray-800 mb-4">Dados de Recebimento Maooe</h3>
+                    <div class="space-y-4">
+                        <div><label class="block text-xs text-gray-500 mb-1">Tipo de Pagamento</label>
+                            <select class="w-full border-b border-gray-300 py-1 focus:outline-none focus:border-brand-600 bg-white text-sm">
+                                <option>PIX (À vista / Recorrente)</option><option>Boleto Bancário</option><option>Cartão de Crédito</option>
+                            </select>
+                        </div>
+                        <div><label class="block text-xs text-gray-500 mb-1">Chave PIX da Agência</label>
+                            <input type="text" value="suachavepix@maooe.com.br" class="w-full border-b border-gray-300 py-1 bg-gray-50 text-gray-600 text-sm">
+                        </div>
+                        <div><label class="block text-xs text-gray-500 mb-1">Banco e Conta</label>
+                            <input type="text" value="Banco Digital - Ag: 0001 CC: 123456-7" class="w-full border-b border-gray-300 py-1 bg-gray-50 text-gray-600 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-medium text-gray-800">Gerador de Contrato AI</h3>
+                        <button onclick="gerarContrato()" class="text-brand-600 text-sm flex items-center gap-1 hover:underline"><i class="ph ph-file-text"></i> Criar Minuta</button>
+                    </div>
+                    <textarea id="aiContract" class="w-full h-48 border border-gray-200 rounded-lg p-3 text-xs text-gray-600 focus:outline-none focus:ring-1 focus:ring-brand-600 resize-none" placeholder="O contrato será gerado aqui com base nas escolhas da proposta..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- ÁREA EXCLUSIVA DE IMPRESSÃO (PROPOSTA/CONTRATO) -->
+        <!-- ========================================== -->
+        <div id="printDocument" class="print-area bg-white p-10 font-sans text-gray-800">
+            <!-- Cabeçalho Proposta -->
+            <div class="border-b-2 border-brand-600 pb-6 mb-8 flex justify-between items-end">
+                <div>
+                    <h1 class="text-4xl font-light text-gray-900 tracking-tight mb-2">Proposta de Negócios</h1>
+                    <p class="text-sm text-gray-500" id="printDate"></p>
+                </div>
+                <div class="text-right">
+                    <!-- NOVA Logo puxada do link ImgBB para a Impressão -->
+                    <img src="https://i.ibb.co/Tq2xmY3H/logo.png" alt="Maooe Comunicação e Marketing" class="max-h-16 object-contain ml-auto" onerror="this.onerror=null; this.outerHTML='<p class=\\'text-2xl font-bold text-gray-800 tracking-tight\\'>Maooe</p><p class=\\'text-xs text-brand-600 mt-1 font-semibold\\'>Comunicação e Marketing</p>'">
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <h3 class="text-xs uppercase font-bold text-gray-400 mb-1">Apresentada a:</h3>
+                <p class="text-2xl font-medium text-gray-800" id="printClientName">Nome do Cliente S/A</p>
+            </div>
+
+            <div class="bg-gray-50 border border-gray-200 p-6 rounded-xl mb-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase">Estratégia Selecionada</h3>
+                        <p class="text-2xl font-bold text-brand-900" id="printPlanName">Plano Starter</p>
+                    </div>
+                    <div class="text-right">
+                        <h3 class="text-sm font-semibold text-gray-500 uppercase">Investimento Mensal</h3>
+                        <p class="text-2xl font-bold text-brand-600" id="printPlanPrice">R$ 599,99</p>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-600 mt-4" id="printPlanDesc"></p>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-semibold mb-4 text-gray-800 border-b pb-2">Escopo de Serviços Contratados</h2>
+                <div id="printServicesList" class="space-y-4"></div>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-gray-200 flex justify-between">
+                <div class="w-64 border-t border-gray-800 pt-2 text-center">
+                    <p class="text-xs font-medium text-gray-800" id="printAssinaturaCliente">Assinatura Cliente</p>
+                </div>
+                <div class="w-64 border-t border-gray-800 pt-2 text-center">
+                    <p class="text-xs font-medium text-gray-800">Maooe Comunicação e Marketing</p>
+                </div>
+            </div>
+            
+            <div class="page-break"></div>
+
+            <div id="printContractArea" class="hidden">
+                 <div class="border-b-2 border-gray-800 pb-4 mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900">Contrato de Prestações de Serviços</h1>
+                </div>
+                <div id="printContractContent" class="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap text-justify">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // NAVEGAÇÃO SPA
+        function navigate(sectionId, btnElement) {
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-nav', 'border-l-4', 'border-brand-600');
+                btn.classList.add('border-transparent');
+            });
+            btnElement.classList.add('active-nav', 'border-l-4', 'border-brand-600');
+            btnElement.classList.remove('border-transparent');
+            
+            // Renderiza o calendário de novo caso mude para a aba de calendário
+            if(sectionId === 'calendario') renderCalendar();
+        }
+
+        // ==========================================
+        // LÓGICA DO CALENDÁRIO TRADICIONAL
+        // ==========================================
+        let currentDate = new Date(); // Inicia com a data e mês atuais
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendarGrid');
+            const monthYearDisplay = document.getElementById('monthYearDisplay');
+            
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            // Nomes dos meses em PT-BR
+            const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+            monthYearDisplay.innerText = `${monthNames[month]} ${year}`;
+            
+            // Lógica para descobrir o primeiro e último dia do mês
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const lastDay = new Date(year, month + 1, 0).getDate();
+            
+            let html = '';
+            
+            // Espaços vazios para os dias do mês anterior na primeira semana
+            for(let i = 0; i < firstDayIndex; i++) {
+                html += `<div class="p-2 md:p-3 text-center rounded-lg bg-gray-50/50 text-gray-300"></div>`;
+            }
+            
+            // Dias reais do mês
+            const today = new Date();
+            for(let i = 1; i <= lastDay; i++) {
+                const isToday = i === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+                
+                // Estilo especial para o dia de "Hoje"
+                const bgClass = isToday 
+                    ? 'bg-brand-600 text-white font-bold shadow-md shadow-brand-500/30' 
+                    : 'bg-gray-50 text-gray-700 hover:bg-brand-100 hover:text-brand-700 cursor-pointer border border-transparent hover:border-brand-200';
+                
+                // Simulador de evento (Pontinho Laranja embaixo do número)
+                let eventDot = '';
+                if (month === 1 && (i === 24 || i === 25)) {
+                    eventDot = `<div class="w-1.5 h-1.5 bg-orange-500 rounded-full mx-auto mt-1 absolute bottom-2 left-1/2 transform -translate-x-1/2"></div>`;
+                }
+
+                // Função de selecionar a data ao clicar
+                const dateStr = `${year}-${String(month+1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                
+                html += `
+                    <div onclick="selectDate('${dateStr}')" class="p-2 md:p-3 pb-4 rounded-lg text-center calendar-day ${bgClass} relative select-none">
+                        ${i}
+                        ${eventDot}
+                    </div>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function prevMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        }
+
+        // Função que joga a data clicada direto para o formulário
+        function selectDate(dateStr) {
+            document.getElementById('inputDataEvento').value = dateStr;
+            const input = document.getElementById('inputDataEvento');
+            input.classList.add('ring-2', 'ring-brand-500');
+            setTimeout(() => input.classList.remove('ring-2', 'ring-brand-500'), 500);
+        }
+
+        // ==========================================
+        // DADOS DOS SERVIÇOS E PLANOS
+        // ==========================================
+        const dbServices = {
+            marketing: {
+                title: "A - Marketing Digital", icon: "ph-megaphone", color: "text-blue-500",
+                items: [
+                    { id: "m1", label: "Criativos (Story, Reels, Feed)", descId: "descPosts" },
+                    { id: "m2", label: "Gerenciamento da mídia digital" },
+                    { id: "m3", label: "Produção audiovisual (curtos/trends)" },
+                    { id: "m4", label: "Calendário editorial c/ análises" },
+                    { id: "m5", label: "Ensaios fotográficos e filmagens" },
+                    { id: "m6", label: "Planejamento estratégico" },
+                    { id: "m7", label: "Influencer" },
+                    { id: "m8", label: "Tráfego Pago (Sob Consulta)" }
+                ]
+            },
+            design: {
+                title: "B - Comunicação Visual (Design)", icon: "ph-bezier-curve", color: "text-orange-500",
+                items: [
+                    { id: "d1", label: "Identidade Visual (Marcas, logotipos)" },
+                    { id: "d2", label: "Artes p/ panfleto, folder, cartões e banners" },
+                    { id: "d3", label: "Mascotes em 2D ou 3D" },
+                    { id: "d4", label: "Catálogos, Portfólios, E-Books" },
+                    { id: "d5", label: "Mockups de produtos" },
+                    { id: "d6", label: "Convites e Avulsos" }
+                ]
+            },
+            web: {
+                title: "C - Web Apps & AI", icon: "ph-code", color: "text-purple-500",
+                items: [
+                    { id: "w1", label: "Landing Page" },
+                    { id: "w2", label: "Site vitrine ou institucional" },
+                    { id: "w3", label: "Web App (Financeiro, Agendamentos, etc)" },
+                    { id: "w4", label: "Loja Virtual (Sob Consulta)" },
+                    { id: "w5", label: "Domínio e hospedagem (À parte)" }
+                ]
+            },
+            extras: {
+                title: "D - Complementares", icon: "ph-plus-circle", color: "text-brand-600",
+                items: [
+                    { id: "e1", label: "Assessoria de Imprensa" },
+                    { id: "e2", label: "Campanhas Publicitárias" },
+                    { id: "e3", label: "Endomarketing" },
+                    { id: "e4", label: "Vendas e Relacionamento com o Cliente" },
+                    { id: "e5", label: "Eventos (Sob Consulta)" }
+                ]
+            }
+        };
+
+        const dbPlans = {
+            starter: { name: "Plano Starter", price: "R$ 599,99", posts: "Até 3 artes estáticas ou posts semanais.", desc: "Ideal para baixo investimento inicial. Bônus: Fechando contrato de 6 meses, ganhe acesso à Plataforma Personalizada de Agendamentos." },
+            pro: { name: "Plano Pro", price: "R$ 999,99", posts: "Até 5 artes estáticas ou posts semanais.", desc: "Intermediário: Acesso aos requisitos de Marketing Digital, Comunicação Visual e Web Apps." },
+            premium: { name: "Plano Premium", price: "R$ 1.499,99", posts: "Até 6 artes estáticas ou posts semanais.", desc: "Avançado: Excelente presença digital com recursos de tráfego e design avançado." },
+            empresarial: { name: "Plano Empresarial", price: "R$ 2.499,99", posts: "Até 7 artes estáticas ou posts semanais.", desc: "Completo: Contempla o mix total de serviços prestados pela Maooe para máxima performance." },
+            gratuito: { name: "Plano Gratuito (Free)", price: "R$ 0,00", posts: "Amostra Grátis.", desc: "Amostra dos serviços da Maooe para validação e confiança." }
+        };
+
+        function renderServices() {
+            const grid = document.getElementById('servicesGrid');
+            let html = '';
+            for (let key in dbServices) {
+                const cat = dbServices[key];
+                html += `<div class="bg-gray-50 p-4 rounded-xl border border-gray-100"><h3 class="text-sm font-semibold text-gray-800 mb-3 flex items-center gap-2"><i class="ph ${cat.icon} ${cat.color} text-lg"></i> ${cat.title}</h3><div class="space-y-2">`;
+                cat.items.forEach(item => {
+                    let extraDesc = item.descId ? `<span id="${item.descId}" class="block text-[10px] text-brand-600 mt-1">Definido pelo plano</span>` : '';
+                    html += `<label class="flex items-start gap-2 text-xs text-gray-600 cursor-pointer hover:text-gray-900 transition"><input type="checkbox" id="chk_${item.id}" value="${item.label}" class="mt-0.5 rounded border-gray-300 text-brand-600 focus:ring-brand-600 service-checkbox data-cat="${key}"><span>${item.label} ${extraDesc}</span></label>`;
+                });
+                html += `</div></div>`;
+            }
+            grid.innerHTML = html;
+            updatePlanLogic(); 
+        }
+
+        function updatePlanLogic() {
+            const planoKey = document.getElementById('propPlano').value;
+            const plano = dbPlans[planoKey];
+            const descPosts = document.getElementById('descPosts');
+            if(descPosts) descPosts.innerText = `(${plano.posts})`;
+
+            const checkboxes = document.querySelectorAll('.service-checkbox');
+            checkboxes.forEach(chk => chk.checked = false); 
+
+            if(planoKey === 'starter') {
+                document.getElementById('chk_m1').checked = true;
+                document.getElementById('chk_m2').checked = true;
+                document.getElementById('chk_d2').checked = true;
+            } else if (planoKey === 'empresarial') {
+                checkboxes.forEach(chk => chk.checked = true);
+            }
+        }
+
+        function toggleFreePlan() {
+            const isChecked = document.getElementById('toggleGratuito').checked;
+            const opt = document.getElementById('optGratuito');
+            if(isChecked) {
+                opt.classList.remove('hidden');
+            } else {
+                opt.classList.add('hidden');
+                document.getElementById('propPlano').value = 'starter';
+                updatePlanLogic();
+            }
+        }
+
+        function gerarProposta() {
+            const cliente = document.getElementById('propCliente').value || 'Cliente não informado';
+            const planoKey = document.getElementById('propPlano').value;
+            const plano = dbPlans[planoKey];
+            const dataHoje = new Date().toLocaleDateString('pt-BR');
+
+            document.getElementById('printDate').innerText = `Emitida em: ${dataHoje}`;
+            document.getElementById('printClientName').innerText = cliente;
+            document.getElementById('printAssinaturaCliente').innerText = cliente;
+            document.getElementById('printPlanName').innerText = plano.name;
+            document.getElementById('printPlanPrice').innerText = plano.price;
+            document.getElementById('printPlanDesc').innerText = plano.desc;
+
+            const listContainer = document.getElementById('printServicesList');
+            let htmlServicos = '';
+            
+            for (let key in dbServices) {
+                const checkedInCat = Array.from(document.querySelectorAll(`.service-checkbox[data-cat="${key}"]:checked`));
+                if(checkedInCat.length > 0) {
+                    htmlServicos += `<div class="mb-4"><h4 class="font-bold text-gray-800 text-sm mb-2 border-l-2 border-brand-600 pl-2">${dbServices[key].title}</h4><ul class="list-disc list-inside text-sm text-gray-600 space-y-1 ml-2">`;
+                    checkedInCat.forEach(chk => {
+                        let label = chk.value;
+                        if(chk.id === 'chk_m1') label += ` - ${plano.posts}`; 
+                        htmlServicos += `<li>${label}</li>`;
+                    });
+                    htmlServicos += `</ul></div>`;
+                }
+            }
+            if(htmlServicos === '') htmlServicos = '<p class="text-sm text-gray-500">Nenhum serviço específico assinalado.</p>';
+            listContainer.innerHTML = htmlServicos;
+
+            const contractContent = document.getElementById('aiContract').value;
+            if(contractContent.trim().length > 10) {
+                document.getElementById('printContractArea').classList.remove('hidden');
+                document.getElementById('printContractContent').innerText = contractContent;
+            } else {
+                document.getElementById('printContractArea').classList.add('hidden');
+            }
+            window.print();
+        }
+
+        function gerarContrato() {
+            const cliente = document.getElementById('propCliente').value || '[NOME DA EMPRESA DO CLIENTE]';
+            const planoKey = document.getElementById('propPlano').value;
+            const plano = dbPlans[planoKey];
+            
+            const texto = `CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE COMUNICAÇÃO E MARKETING
+
+CONTRATANTE: ${cliente}, inscrita no CNPJ sob nº [00.000.000/0000-00], doravante denominada simplesmente CONTRATANTE.
+CONTRATADA: Maooe Comunicação e Marketing, doravante denominada simplesmente CONTRATADA.
+
+CLÁUSULA PRIMEIRA - DO OBJETO
+O presente contrato tem como objeto a prestação de serviços enquadrados no ${plano.name}, compreendendo os serviços descritos na proposta comercial anexa, que passa a fazer parte integrante deste instrumento.
+
+CLÁUSULA SEGUNDA - DOS DEVERES DA CONTRATADA
+Garantir as entregas de acordo com a seleção de escopo, incluindo as regras limitadoras do plano: ${plano.posts}
+
+CLÁUSULA TERCEIRA - DO VALOR E FORMA DE PAGAMENTO
+Pelos serviços prestados, a CONTRATANTE pagará à CONTRATADA o valor de ${plano.price} mensais.
+O pagamento será efetuado via PIX ou Boleto Bancário até o dia 05 de cada mês.
+
+CLÁUSULA QUARTA - DO PRAZO E RESCISÃO
+O prazo deste contrato é de 06 (seis) meses. Caso o plano seja o "Starter" sob esta vigência, fica liberado em caráter Beta o uso da Plataforma Personalizada de Agendamentos.
+
+Por estarem justos e contratados, assinam o presente.
+
+Local e Data: [Sua Cidade], ${new Date().toLocaleDateString('pt-BR')}
+`;
+            document.getElementById('aiContract').value = texto;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderServices();
+            renderCalendar(); // Inicia o calendário
+            navigate('dashboard', document.querySelector('.nav-btn'));
+        });
+    </script>
+</body>
+</html>
